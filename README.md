@@ -1,4 +1,3 @@
-Markdown
 # CompetitorIQ — Enterprise Competitive Intelligence Platform
 
 CompetitorIQ is a production-grade, evidence-grounded Competitive Intelligence System that ingests public competitor signals, detects multi-event patterns, synthesizes strategic analyses, generates executive reports, and powers AI-driven intelligence queries backed by **PostgreSQL** ground truth, local **Ollama LLM (`qwen2.5:3b`)** grounded reasoning, and optional **Hindsight Cloud** vector memory.
@@ -43,45 +42,45 @@ INTELLIGENCE ENGINES
        │
        ▼
 COMPETITOR IQ AGENT & REACT FRONTEND WORKSPACE
-Core Capabilities
-Continuous Signal Ingestion: Automated polling scheduler with concurrency locks, exponential backoff, SSRF domain allowlisting, and SHA-256 content deduplication.
+```
 
-Structured Epistemic Reasoning: Separates every strategic analysis into verifiable Fact, Observation, Inference, Implication, and Unknown tiers backed by database citations.
+---
 
-Cross-Event Pattern Detection: Connects isolated pricing changes, hiring shifts, and product releases across timelines to surface emerging competitor strategies.
+## Core Capabilities
 
-Multi-Tier Graceful Degradation:
+* **Continuous Signal Ingestion:** Automated polling scheduler with concurrency locks, exponential backoff, SSRF domain allowlisting, and SHA-256 content deduplication.
+* **Structured Epistemic Reasoning:** Separates every strategic analysis into verifiable **Fact**, **Observation**, **Inference**, **Implication**, and **Unknown** tiers backed by database citations.
+* **Cross-Event Pattern Detection:** Connects isolated pricing changes, hiring shifts, and product releases across timelines to surface emerging competitor strategies.
+* **Multi-Tier Graceful Degradation:**
+  1. **Full Stack:** Hindsight Cloud semantic memory (`RETAIN → RECALL → REFLECT`) + local Ollama (`qwen2.5:3b`) synthesis.
+  2. **Memory Degraded:** If Hindsight credits are exhausted (`UNAVAILABLE_INSUFFICIENT_CREDITS`), reports truthful `DEGRADED` status while continuing local Ollama reasoning over PostgreSQL ground truth.
+  3. **LLM Offline Fallback:** If Ollama is stopped or unreachable, automatically falls back to deterministic rule-based brief synthesis with zero application crashes.
 
-Full Stack: Hindsight Cloud semantic memory (RETAIN → RECALL → REFLECT) + local Ollama (qwen2.5:3b) synthesis.
+---
 
-Memory Degraded: If Hindsight credits are exhausted (UNAVAILABLE_INSUFFICIENT_CREDITS), reports truthful DEGRADED status while continuing local Ollama reasoning over PostgreSQL ground truth.
+## Ollama Local LLM Integration (`qwen2.5:3b`)
 
-LLM Offline Fallback: If Ollama is stopped or unreachable, automatically falls back to deterministic rule-based brief synthesis with zero application crashes.
+CompetitorIQ uses local Ollama with `qwen2.5:3b` for grounded AI reasoning and brief synthesis.
 
-Ollama Local LLM Integration (qwen2.5:3b)
-CompetitorIQ uses local Ollama with qwen2.5:3b for grounded AI reasoning and brief synthesis.
-
-1. Environment Setup
+### 1. Environment Setup
 Ensure Ollama is installed and running locally:
+* **Base URL:** `http://localhost:11434`
+* **Chat API:** `http://localhost:11434/api/chat`
+* **Configured Model:** `qwen2.5:3b`
 
-Base URL: http://localhost:11434
-
-Chat API: http://localhost:11434/api/chat
-
-Configured Model: qwen2.5:3b
-
-Bash
+```bash
 # Pull model if not already downloaded
 ollama pull qwen2.5:3b
 
 # Verify interactive model execution
 ollama run qwen2.5:3b
-2. Health & Readiness Endpoints
-GET /api/health/ready — System readiness across PostgreSQL, Hindsight, and Ollama.
+```
 
-GET /api/health/ollama — Dedicated Ollama connectivity and model availability check:
+### 2. Health & Readiness Endpoints
+* `GET /api/health/ready` — System readiness across PostgreSQL, Hindsight, and Ollama.
+* `GET /api/health/ollama` — Dedicated Ollama connectivity and model availability check:
 
-JSON
+```json
 {
   "success": true,
   "data": {
@@ -93,10 +92,15 @@ JSON
     "message": "Ollama reachable and model 'qwen2.5:3b' is ready."
   }
 }
-Environment Configuration
-Create a .env file in the project root:
+```
 
-Code snippet
+---
+
+## Environment Configuration
+
+Create a `.env` file in the project root:
+
+```env
 # Server Port & Node Environment
 PORT=5000
 NODE_ENV=production
@@ -120,16 +124,23 @@ HINDSIGHT_BANK_ID="competitorIQ"
 
 # CORS Allowed Origins (Comma-separated)
 ALLOWED_ORIGINS="http://localhost:5173,http://localhost:3000"
-Security Note: All Ollama and Hindsight API calls execute strictly on the backend server; no API keys or private configurations are exposed to the client.
+```
 
-Getting Started
-1. Database Setup
-Bash
+> **Security Note:** All Ollama and Hindsight API calls execute strictly on the backend server; no API keys or private configurations are exposed to the client.
+
+---
+
+## Getting Started
+
+### 1. Database Setup
+```bash
 # Apply Prisma migrations and generate client
 npx prisma migrate dev
 npx prisma generate
-2. Run Application
-Bash
+```
+
+### 2. Run Application
+```bash
 # Start backend server (http://localhost:5000)
 npm run server
 
@@ -138,15 +149,22 @@ npm run dev
 
 # Build production bundle
 npm run build
-Testing & Quality Verification
-Bash
+```
+
+---
+
+## Testing & Quality Verification
+
+```bash
 # Run full unit, integration, and E2E pipeline test suite (112 tests across 31 suites)
 npm test
 
 # Run code linter
 npm run lint
-License
+```
+
+---
+
+## License
+
 MIT
-
-
-<FollowUp label="Want me to combine
